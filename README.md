@@ -105,7 +105,7 @@ Project ini dikerjakan oleh:
 
 | No | Nama                              | NIM           | Peran   |
 |----|------------------------------------|---------------|---------|
-| 1  | Muhammad Dani Setiawan              | 25010110020   | Ketua   |
+| 1  | Muhammad Dani Setiawan              | 25010110020   | Anggota   |
 | 2  | I Gusti Bagus Indra Adhiswara        | 25010110013   | Anggota |
 | 3  | Muhammad Ragil Al Ma'arij             | 25010110030   | Anggota |
 
