@@ -43,7 +43,7 @@ Catatan: sesuaikan daftar di atas dengan fitur yang benar-benar diimplementasika
 | Frontend       | HTML, CSS, Bootstrap, JavaScript |
 | Server Lokal   | XAMPP / Laragon       |
 
-## Struktur Direktori
+## Struktur Direktori (Rencana)
 
 ```
 uas-pweb-25010110020/
@@ -62,7 +62,7 @@ uas-pweb-25010110020/
 └── README.md
 ```
 
-## Instalasi
+## Instalasi (Rencana)
 
 1. Clone repository ini
    ```bash
