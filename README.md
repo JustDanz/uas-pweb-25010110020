@@ -1,6 +1,6 @@
-# Website Top Up — UAS Pemrograman Web
+# SukiGameStore — Website Top Up Game
 
-Website layanan top up game / pulsa / e-wallet yang dibangun sebagai project kelompok untuk memenuhi Ujian Akhir Semester (UAS) mata kuliah Pemrograman Web, Semester Ganjil 2026/2027.
+SukiGameStore adalah website top up game berbasis web. Pengguna dapat memilih game, memilih nominal top up, mengisi data akun, lalu melakukan pemesanan secara online. Project ini dibuat untuk memenuhi Ujian Akhir Semester (UAS) mata kuliah Pemrograman Web, Semester Ganjil 2026/2027.
 
 ---
 
@@ -11,7 +11,6 @@ Website layanan top up game / pulsa / e-wallet yang dibangun sebagai project kel
 - [Teknologi yang Digunakan](#teknologi-yang-digunakan)
 - [Struktur Direktori](#struktur-direktori)
 - [Instalasi](#instalasi)
-- [Konfigurasi](#konfigurasi)
 - [Cara Menjalankan](#cara-menjalankan)
 - [Kelompok](#kelompok)
 - [Lisensi](#lisensi)
@@ -20,63 +19,74 @@ Website layanan top up game / pulsa / e-wallet yang dibangun sebagai project kel
 
 ## Tentang Project
 
-Aplikasi ini merupakan platform top up berbasis web yang memungkinkan pengguna untuk membeli produk digital (diamond game, pulsa, voucher, dll.) secara online. Dibangun menggunakan CodeIgniter 3.1.13 dengan pola arsitektur MVC (Model-View-Controller).
+SukiGameStore melayani top up game populer seperti Mobile Legends, Free Fire, PUBG Mobile, dan game lainnya. Setiap game memiliki daftar nominal (diamond, voucher, dan lain-lain) dengan harga masing-masing. Aplikasi dibangun dengan CodeIgniter 3.1.13 dan pola arsitektur MVC (Model-View-Controller).
 
 ## Fitur
 
-- Autentikasi pengguna (login, register, logout)
-- Daftar produk/layanan top up
-- Riwayat transaksi pengguna
-- Panel admin untuk mengelola produk & transaksi
-- Simulasi/metode pembayaran
-- Dashboard laporan transaksi (admin)
+**Pengguna**
 
-Catatan: sesuaikan daftar di atas dengan fitur yang benar-benar diimplementasikan pada project ini.
+- Registrasi, login, dan logout.
+- Melihat daftar game dan produk top up.
+- Memilih nominal top up dan mengisi data akun game (user ID dan server).
+- Checkout dengan metode pembayaran.
+- Melihat status pesanan dan riwayat transaksi.
+
+**Admin**
+
+- Login khusus admin.
+- Mengelola data game.
+- Mengelola produk dan nominal top up (tambah, ubah, hapus).
+- Mengelola metode pembayaran.
+- Mengelola dan memverifikasi transaksi.
+- Melihat laporan transaksi dan ringkasan dashboard.
 
 ## Teknologi yang Digunakan
 
-| Komponen       | Teknologi            |
-|----------------|-----------------------|
-| Framework      | CodeIgniter 3.1.13    |
-| Bahasa         | PHP                   |
-| Database       | MySQL / MariaDB       |
-| Frontend       | HTML, CSS, Bootstrap, JavaScript |
-| Server Lokal   | XAMPP / Laragon       |
+| Komponen     | Teknologi                        |
+|--------------|----------------------------------|
+| Framework    | CodeIgniter 3.1.13               |
+| Bahasa       | PHP 7.4+ (kompatibel PHP 8.x)    |
+| Database     | MySQL / MariaDB                  |
+| Frontend     | HTML, CSS, Bootstrap, JavaScript |
+| Server Lokal | XAMPP / Laragon                  |
 
-## Struktur Direktori (Rencana)
+## Struktur Direktori
 
 ```
 uas-pweb-25010110020/
 ├── application/
+│   ├── config/
 │   ├── controllers/
 │   ├── models/
-│   ├── views/
-│   └── config/
+│   └── views/
 ├── assets/
 │   ├── css/
 │   ├── js/
 │   └── img/
-├── system/
 ├── database/
 │   └── uas_pweb.sql
+├── system/
+├── .htaccess
+├── index.php
 └── README.md
 ```
 
-## Instalasi (Rencana)
+## Instalasi
 
-1. Clone repository ini
+1. Clone repository ini ke folder `htdocs` (XAMPP) atau `www` (Laragon).
+
    ```bash
-   git clone https://github.com/<username>/uas-pweb-25010110020.git
-   cd uas-pweb-25010110020
+   git clone https://github.com/JustDanz/uas-pweb-25010110020.git
    ```
 
-2. Siapkan server lokal (XAMPP/Laragon) dan pastikan PHP serta MySQL aktif.
+2. Pastikan PHP dan MySQL sudah berjalan.
 
-3. Import database
-   - Buat database baru di phpMyAdmin, misalnya `uas_pweb`.
-   - Import file `database/uas_pweb.sql` ke database tersebut.
+3. Buat database baru, misalnya `uas_pweb`, di phpMyAdmin.
 
-4. Konfigurasi koneksi database di `application/config/database.php`:
+4. Impor file `database/uas_pweb.sql` ke database tersebut.
+
+5. Atur koneksi database di `application/config/database.php`.
+
    ```php
    $db['default']['hostname'] = 'localhost';
    $db['default']['username'] = 'root';
@@ -84,30 +94,34 @@ uas-pweb-25010110020/
    $db['default']['database'] = 'uas_pweb';
    ```
 
-5. Atur base URL di `application/config/config.php`:
+6. Atur base URL di `application/config/config.php`.
+
    ```php
    $config['base_url'] = 'http://localhost/uas-pweb-25010110020/';
+   $config['index_page'] = '';
    ```
+
+7. Pastikan file `.htaccess` ada di folder utama project agar URL tidak memakai `index.php`.
 
 ## Cara Menjalankan
 
-Jalankan project melalui browser:
+Buka alamat berikut di browser:
 
 ```
 http://localhost/uas-pweb-25010110020/
 ```
 
-Pastikan folder project sudah berada di dalam direktori `htdocs` (XAMPP) atau `www` (Laragon).
+Akun untuk masuk dapat dilihat pada data awal di `database/uas_pweb.sql`.
 
 ## Kelompok
 
 Project ini dikerjakan oleh:
 
-| No | Nama                              | NIM           | Peran   |
-|----|------------------------------------|---------------|---------|
-| 1  | Muhammad Dani Setiawan              | 25010110020   | Anggota   |
-| 2  | I Gusti Bagus Indra Adhiswara        | 25010110013   | Anggota |
-| 3  | Muhammad Ragil Al Ma'arij             | 25010110030   | Anggota |
+| No | Nama                          | NIM         | Peran   |
+|----|-------------------------------|-------------|---------|
+| 1  | Muhammad Dani Setiawan        | 25010110020 | Anggota |
+| 2  | I Gusti Bagus Indra Adhiswara | 25010110013 | Anggota |
+| 3  | Muhammad Ragil Al Ma'arij     | 25010110030 | Anggota |
 
 ## Lisensi
 
